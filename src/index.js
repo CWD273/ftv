@@ -1,5 +1,3 @@
-const ALLOWED_HOSTS = ["*"];
-
 const TYPES = {
   ts: "video/mp2t", m4s: "video/mp4", mp4: "video/mp4",
   aac: "audio/aac", vtt: "text/vtt", key: "application/octet-stream"
