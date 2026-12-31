@@ -1,4 +1,4 @@
-const ALLOWED_HOSTS = ["iptvpro.ddns.net"];
+const ALLOWED_HOSTS = ["*"];
 
 const TYPES = {
   ts: "video/mp2t", m4s: "video/mp4", mp4: "video/mp4",
@@ -19,7 +19,9 @@ export default {
     let target;
     try { target = new URL(here.searchParams.get("u")); }
     catch { return fail("Bad URL", 400); }
-    if (!ALLOWED_HOSTS.includes(target.hostname)) return fail("Host not allowed", 403);
+    const host = target.hostname.replace(/\.sslip\.io$/, "");
+    if (!ALLOWED_HOSTS.includes(host)) return fail("Host not allowed", 403);
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) target.hostname = `${host}.sslip.io`;
 
     const range = request.headers.get("Range");
     const upstream = await fetch(target, { headers: range ? { Range: range } : {} });
