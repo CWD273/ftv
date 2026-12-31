@@ -18,7 +18,6 @@ export default {
     try { target = new URL(here.searchParams.get("u")); }
     catch { return fail("Bad URL", 400); }
     const host = target.hostname.replace(/\.sslip\.io$/, "");
-    if (!ALLOWED_HOSTS.includes(host)) return fail("Host not allowed", 403);
     if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) target.hostname = `${host}.sslip.io`;
 
     const range = request.headers.get("Range");
